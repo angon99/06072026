@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9b6b5b48685c4c4f73bb7692873c9cf6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>04/07/2026</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>05/07/2026</span>
+                <span style="font-weight: bold;">7</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Purépecha</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Wixárika</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Zapotecos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mixtecos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Rarámuri</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Triquis</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 2 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 04/07/2026 a 05/07/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        8
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_9b6b5b48685c4c4f73bb7692873c9cf6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9b6b5b48685c4c4f73bb7692873c9cf6 = L.map(
+                "map_9b6b5b48685c4c4f73bb7692873c9cf6",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6dfb19db886daf1c61a35a435201d7a3 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6dfb19db886daf1c61a35a435201d7a3.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_ee6abc752cf1b1b6829fea3b5e3e10e0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_92ee7edbb741c2756cb0b3bf08aa1b4e = L.circleMarker(
+                [22.042186, -103.738634],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_ee6abc752cf1b1b6829fea3b5e3e10e0);
+        
+    
+        var popup_7b109b28b0e222b3e3adb881aaeb63a1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_36bbf9208d4c1204eda2cb1705c7f5e3 = $(`<div id="html_36bbf9208d4c1204eda2cb1705c7f5e3" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Denuncia comunidad de Azqueltán, posible “arreglo” para que se dé la libertad a responsable de homicidio</strong><br>                 <small><strong>📌Lugar:</strong> San Lorenzo de Atzqueltán, Jalisco</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 05/07/2026</small><br>                 <p style="font-size:11px;">                     La comunidad indígena autónoma tepehuana y wixárika de San Lorenzo de Azqueltán                 </p>                 <a href='https://www.cronica.com.mx/jalisco/guadalajara/2026/07/05/denuncia-comunidad-de-azqueltan-posible-arreglo-para-que-se-de-la-libertad-a-responsable-de-homicidio/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_7b109b28b0e222b3e3adb881aaeb63a1.setContent(html_36bbf9208d4c1204eda2cb1705c7f5e3);
+            
+        
+
+        circle_marker_92ee7edbb741c2756cb0b3bf08aa1b4e.bindPopup(popup_7b109b28b0e222b3e3adb881aaeb63a1)
+        ;
+
+        
+    
+    
+            circle_marker_92ee7edbb741c2756cb0b3bf08aa1b4e.bindTooltip(
+                `<div>
+                     Wixárika - Denuncia comunidad de Azqueltán, posible “arreglo” para que se dé la libertad a responsable de homicidio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5a03e31dfaf8476d648386ca671bab7 = L.circleMarker(
+                [18.5995358, -97.6573497],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_ee6abc752cf1b1b6829fea3b5e3e10e0);
+        
+    
+        var popup_1ec0277b0ad20be0c1741df91094b430 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_af5f79e6d881c25eb95b9245276a8894 = $(`<div id="html_af5f79e6d881c25eb95b9245276a8894" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Gobiernos federal y estatal firman acuerdo con pobladores de Santa María La Alta para evitar bloqueos carreteros</strong><br>                 <small><strong>📌Lugar:</strong> Santa María La Alta, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl y Mixtecos</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 05/07/2026</small><br>                 <p style="font-size:11px;">                     Los gobiernos federal y estatal firmaron un acuerdo con pobladores y autoridades municipales                 </p>                 <a href='https://www.contrareplica.mx/nota-Gobiernos-federal-y-estatal-firman-acuerdo-con-pobladores-de-Santa-Maria-La-Alta-para-evitar-bloqueos-carreteros--20264717' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_1ec0277b0ad20be0c1741df91094b430.setContent(html_af5f79e6d881c25eb95b9245276a8894);
+            
+        
+
+        circle_marker_a5a03e31dfaf8476d648386ca671bab7.bindPopup(popup_1ec0277b0ad20be0c1741df91094b430)
+        ;
+
+        
+    
+    
+            circle_marker_a5a03e31dfaf8476d648386ca671bab7.bindTooltip(
+                `<div>
+                     Náhuatl y Mixtecos - Gobiernos federal y estatal firman acuerdo con pobladores de Santa María La Alta para evitar bloqueos carreteros
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_ee6abc752cf1b1b6829fea3b5e3e10e0.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_e5e86d53ddd6185542103aa291d09b5f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_e5e86d53ddd6185542103aa291d09b5f.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_c2526b6325fa9ee8874b2f4095497546 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_597f1a0302bb49aaef1af1c585bbffda = L.circleMarker(
+                [18.203333, -98.048611],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c2526b6325fa9ee8874b2f4095497546);
+        
+    
+        var popup_ee60ebee3ee96c921c912f27c481e57d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_acdc4dc57304893c05aab1dafa3185bb = $(`<div id="html_acdc4dc57304893c05aab1dafa3185bb" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Marchan en apoyo a edila de Acatlán; acusan presunto acarreo desde Oaxaca</strong><br>                 <small><strong>📌Lugar:</strong> Acatlán de Osorio, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Mixtecos</small><br>                 <small><strong>🌍Tipo:</strong> Político</small><br>                 <small><strong>📅Fecha:</strong> 05/07/2026</small><br>                 <p style="font-size:11px;">                     Presuntos simpatizantes de la presidenta municipal de Acatlán, Guadalupe Lucero Bárcenas                 </p>                 <a href='https:/ntoleranciadiario.com/articles/politica/2026/07/05/1054916-realizan-manifestacion-a-favor-de-la-presidenta-municipal-de-acatlan-presuntamente-congente-de-oaxaca.html#google_vignette' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_ee60ebee3ee96c921c912f27c481e57d.setContent(html_acdc4dc57304893c05aab1dafa3185bb);
+            
+        
+
+        circle_marker_597f1a0302bb49aaef1af1c585bbffda.bindPopup(popup_ee60ebee3ee96c921c912f27c481e57d)
+        ;
+
+        
+    
+    
+            circle_marker_597f1a0302bb49aaef1af1c585bbffda.bindTooltip(
+                `<div>
+                     Mixtecos - Marchan en apoyo a edila de Acatlán; acusan presunto acarreo desde Oaxaca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c2526b6325fa9ee8874b2f4095497546.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_8e29d904369db652b84dc08deb039a10 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_2132a1d98eb018acad42c141e7737048 = L.circleMarker(
+                [16.7178298, -97.314924],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8e29d904369db652b84dc08deb039a10);
+        
+    
+        var popup_6ad847f3e03020141b3214dcb19fd1d8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_74c3604c8ca58bce9d663f207895589d = $(`<div id="html_74c3604c8ca58bce9d663f207895589d" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Hombres de Teojomulco, cargados con armas de fuego, bloquean la carretera de acceso a Textitlán</strong><br>                 <small><strong>📌Lugar:</strong> Santiago Textitlán, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapotecos</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 05/07/2026</small><br>                 <p style="font-size:11px;">                     Hasta ahora, se ha informado que cuatro personas continúan                 </p>                 <a href='https://oaxaca.eluniversal.com.mx/municipios/hombres-de-teojomulco-cargados-con-armas-de-fuego-bloquean-la-carretera-de-acceso-a-textitlan/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_6ad847f3e03020141b3214dcb19fd1d8.setContent(html_74c3604c8ca58bce9d663f207895589d);
+            
+        
+
+        circle_marker_2132a1d98eb018acad42c141e7737048.bindPopup(popup_6ad847f3e03020141b3214dcb19fd1d8)
+        ;
+
+        
+    
+    
+            circle_marker_2132a1d98eb018acad42c141e7737048.bindTooltip(
+                `<div>
+                     Zapotecos - Hombres de Teojomulco, cargados con armas de fuego, bloquean la carretera de acceso a Textitlán
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b07387b0d3f17af852fce801e411043 = L.circleMarker(
+                [17.208558, -98.0383524],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8e29d904369db652b84dc08deb039a10);
+        
+    
+        var popup_1c512a485092f8bed1ab445b45a2dd0c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f92a4c83df2769f5c2f8063b6dbd74a2 = $(`<div id="html_f92a4c83df2769f5c2f8063b6dbd74a2" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Con profunda indignación condenamos el cobarde ataque armado</strong><br>                 <small><strong>📌Lugar:</strong> Santiago Juxtlahuaca, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Triquis</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 05/07/2026</small><br>                 <p style="font-size:11px;">                     Con profunda indignación condenamos el cobarde ataque armado perpetrado este día sobre la carretera                 </p>                 <a href='https://www.facebook.com/story.php?story_fbid=1330355399279896&id=100069163451060&mibextid=wwXIfr&rdid=RRCrXusqYAorqBZ0#' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_1c512a485092f8bed1ab445b45a2dd0c.setContent(html_f92a4c83df2769f5c2f8063b6dbd74a2);
+            
+        
+
+        circle_marker_8b07387b0d3f17af852fce801e411043.bindPopup(popup_1c512a485092f8bed1ab445b45a2dd0c)
+        ;
+
+        
+    
+    
+            circle_marker_8b07387b0d3f17af852fce801e411043.bindTooltip(
+                `<div>
+                     Triquis - Con profunda indignación condenamos el cobarde ataque armado
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_8e29d904369db652b84dc08deb039a10.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_ab9636384f70608d4a8addbbe314e952 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_ab9636384f70608d4a8addbbe314e952.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_d5a913bf14fb37044976da1aa6e09cdd = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_a28304d77661f29bec07b9fe52acddc0 = L.circleMarker(
+                [17.716598, -97.2544421],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d5a913bf14fb37044976da1aa6e09cdd);
+        
+    
+        var popup_774283de9587df7ce0651bc61aa20c7c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0f83b6835f3a39718505e2628700b6ee = $(`<div id="html_0f83b6835f3a39718505e2628700b6ee" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Denuncian presunta coacción del voto en comunidades de Coixtlahuaca a favor de la Planilla Verde</strong><br>                 <small><strong>📌Lugar:</strong> Coixtlahuaca, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Chocholteco</small><br>                 <small><strong>🌍Tipo:</strong> Electoral</small><br>                 <small><strong>📅Fecha:</strong> 05/07/2026</small><br>                 <p style="font-size:11px;">                     Habitantes de las comunidades de Ocotlán                 </p>                 <a href='https://www.facebook.com/photo.php?fbid=1628317335965698&set=a.507945451336231&type=3&mibextid=wwXIfr&rdid=CSdTPbi07TplyXZa&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1CsE4CWmgu%2F%3Fmibextid%3DwwXIfr#' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_774283de9587df7ce0651bc61aa20c7c.setContent(html_0f83b6835f3a39718505e2628700b6ee);
+            
+        
+
+        circle_marker_a28304d77661f29bec07b9fe52acddc0.bindPopup(popup_774283de9587df7ce0651bc61aa20c7c)
+        ;
+
+        
+    
+    
+            circle_marker_a28304d77661f29bec07b9fe52acddc0.bindTooltip(
+                `<div>
+                     Chocholteco - Denuncian presunta coacción del voto en comunidades de Coixtlahuaca a favor de la Planilla Verde
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_d5a913bf14fb37044976da1aa6e09cdd.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_7e1a3b2a1f0eca6dbb926c2d2cde516a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_7e1a3b2a1f0eca6dbb926c2d2cde516a.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_4c6fde95b957156b3c346d68da9e01a0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_4c6fde95b957156b3c346d68da9e01a0.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var feature_group_386115817237e6e87cbcf1d78d9358ce = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_56e5c92782445e1c6a5a166a843eab49 = L.circleMarker(
+                [18.9681711, -102.4693968],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_386115817237e6e87cbcf1d78d9358ce);
+        
+    
+        var popup_55984e8869beff067a339a3791a4c6b5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9bd4cadd983223997689c08ea85bf445 = $(`<div id="html_9bd4cadd983223997689c08ea85bf445" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Ante crisis de desplazamiento en Apatzingán, convocan a integrar comité estatal de víctimas</strong><br>                 <small><strong>📌Lugar:</strong> Apatzingán, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Purépecha</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 04/07/2026</small><br>                 <p style="font-size:11px;">                     En el municipio que registra uno de los mayores índices de desplazamiento                 </p>                 <a href='https://www.noventagrados.com.mx/politica/ante-crisis-de-desplazamiento-en-apatzingan-convocan-a-integrar-comite-estatal-de-victimas.htm' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_55984e8869beff067a339a3791a4c6b5.setContent(html_9bd4cadd983223997689c08ea85bf445);
+            
+        
+
+        circle_marker_56e5c92782445e1c6a5a166a843eab49.bindPopup(popup_55984e8869beff067a339a3791a4c6b5)
+        ;
+
+        
+    
+    
+            circle_marker_56e5c92782445e1c6a5a166a843eab49.bindTooltip(
+                `<div>
+                     Purépecha - Ante crisis de desplazamiento en Apatzingán, convocan a integrar comité estatal de víctimas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e466d53944a29f24f3e176c436d4355 = L.circleMarker(
+                [26.1237803, -106.9089234],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_386115817237e6e87cbcf1d78d9358ce);
+        
+    
+        var popup_63789262fc954f9e7b061970e32ca27e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_85d490e6578934fa2ab17229c71f077f = $(`<div id="html_85d490e6578934fa2ab17229c71f077f" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Violencia en Guadalupe y Calvo provoca desplazamiento de 153 personas; organizaciones piden respuesta urgente</strong><br>                 <small><strong>📌Lugar:</strong> Guadalupe y Calvo, Chihuahua</small><br>                 <small><strong>👥Pueblo:</strong> Rarámuri</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 05/07/2026</small><br>                 <p style="font-size:11px;">                     La escalada de violencia en el municipio de Guadalupe y Calvo obligó al desplazamiento de 153 habitantes                 </p>                 <a href='https://enblancoynegro.com.mx/2026/07/05/violencia-en-guadalupe-y-calvo-provoca-desplazamiento-de-153-personas-organizaciones-piden-respuesta-urgente/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_63789262fc954f9e7b061970e32ca27e.setContent(html_85d490e6578934fa2ab17229c71f077f);
+            
+        
+
+        circle_marker_4e466d53944a29f24f3e176c436d4355.bindPopup(popup_63789262fc954f9e7b061970e32ca27e)
+        ;
+
+        
+    
+    
+            circle_marker_4e466d53944a29f24f3e176c436d4355.bindTooltip(
+                `<div>
+                     Rarámuri - Violencia en Guadalupe y Calvo provoca desplazamiento de 153 personas; organizaciones piden respuesta urgente
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_386115817237e6e87cbcf1d78d9358ce.addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+        
+    
+            var layer_control_23a2af597001a0d8d549b0e51eab46f1_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_6dfb19db886daf1c61a35a435201d7a3,
+                },
+                overlays :  {
+                    "Social" : feature_group_ee6abc752cf1b1b6829fea3b5e3e10e0,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_e5e86d53ddd6185542103aa291d09b5f,
+                    "Pol\u00edtico" : feature_group_c2526b6325fa9ee8874b2f4095497546,
+                    "Crimen organizado" : feature_group_8e29d904369db652b84dc08deb039a10,
+                    "Religioso" : feature_group_ab9636384f70608d4a8addbbe314e952,
+                    "Electoral" : feature_group_d5a913bf14fb37044976da1aa6e09cdd,
+                    "Agrario" : feature_group_7e1a3b2a1f0eca6dbb926c2d2cde516a,
+                    "Medioambiental" : feature_group_4c6fde95b957156b3c346d68da9e01a0,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_386115817237e6e87cbcf1d78d9358ce,
+                },
+            };
+            let layer_control_23a2af597001a0d8d549b0e51eab46f1 = L.control.layers(
+                layer_control_23a2af597001a0d8d549b0e51eab46f1_layers.base_layers,
+                layer_control_23a2af597001a0d8d549b0e51eab46f1_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_9b6b5b48685c4c4f73bb7692873c9cf6);
+
+        
+    
+            map_9b6b5b48685c4c4f73bb7692873c9cf6.fitBounds(
+                [[18.9681711, -102.4693968], [22.042186, -103.738634], [16.7178298, -97.314924], [18.203333, -98.048611], [26.1237803, -106.9089234], [17.208558, -98.0383524], [18.5995358, -97.6573497], [17.716598, -97.2544421]],
+                {}
+            );
+        
+</script>
+</html>
